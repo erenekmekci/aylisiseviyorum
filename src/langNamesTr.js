@@ -1,0 +1,30 @@
+// Turkish display names for the languages in rose/data/languages.ts (keyed by the English name)
+const TR = {
+  "English": "İngilizce", "Hindi": "Hintçe", "Bengali": "Bengalce", "Korean": "Korece", "Japanese": "Japonca",
+  "Chinese (Simplified)": "Çince (Basitleştirilmiş)", "Spanish": "İspanyolca", "French": "Fransızca", "German": "Almanca",
+  "Italian": "İtalyanca", "Portuguese": "Portekizce", "Russian": "Rusça", "Arabic": "Arapça", "Urdu": "Urduca",
+  "Persian": "Farsça", "Hebrew": "İbranice", "Turkish": "Türkçe", "Greek": "Yunanca", "Dutch": "Felemenkçe",
+  "Polish": "Lehçe", "Czech": "Çekçe", "Romanian": "Rumence", "Swedish": "İsveççe", "Norwegian": "Norveççe",
+  "Danish": "Danca", "Finnish": "Fince", "Icelandic": "İzlandaca", "Irish": "İrlandaca", "Scottish Gaelic": "İskoç Galcesi",
+  "Welsh": "Galce", "Catalan": "Katalanca", "Basque": "Baskça", "Esperanto": "Esperanto", "Sanskrit": "Sanskritçe",
+  "Nepali": "Nepalce", "Tamil": "Tamilce", "Telugu": "Telugu dili", "Malayalam": "Malayalam dili", "Kannada": "Kannada dili",
+  "Odia": "Oriya dili", "Punjabi": "Pencapça", "Gujarati": "Guceratça", "Georgian": "Gürcüce", "Armenian": "Ermenice",
+  "Amharic": "Amharca", "Thai": "Tayca", "Vietnamese": "Vietnamca", "Indonesian": "Endonezce", "Malay": "Malayca",
+  "Filipino": "Filipince", "Sundanese": "Sundaca", "Cebuano": "Sebuano dili", "Swahili": "Svahili", "Zulu": "Zuluca",
+  "Ukrainian": "Ukraynaca", "Bulgarian": "Bulgarca", "Serbian": "Sırpça", "Croatian": "Hırvatça", "Uzbek": "Özbekçe",
+  "Kazakh": "Kazakça", "Khmer": "Kmerce", "Lao": "Laoca", "Burmese": "Birmanca", "Hawaiian": "Hawaii dili",
+  "Maori": "Maori dili", "Samoan": "Samoa dili", "Tongan": "Tonga dili", "Guarani": "Guarani dili", "Quechua": "Keçuva dili",
+  "Haitian Creole": "Haiti Kreolü", "Chinese (Traditional)": "Çince (Geleneksel)", "Cantonese": "Kantonca",
+  "Marathi": "Marathi dili", "Assamese": "Assamca", "Sinhala": "Seylanca", "Pashto": "Peştuca", "Sindhi": "Sintçe",
+  "Uyghur": "Uygurca", "Kurdish (Sorani)": "Kürtçe (Sorani)", "Kurdish (Kurmanji)": "Kürtçe (Kurmanci)", "Yiddish": "Yidiş",
+  "Belarusian": "Belarusça", "Macedonian": "Makedonca", "Kyrgyz": "Kırgızca", "Tajik": "Tacikçe", "Mongolian": "Moğolca",
+  "Hungarian": "Macarca", "Slovak": "Slovakça", "Slovenian": "Slovence", "Estonian": "Estonca", "Latvian": "Letonca",
+  "Lithuanian": "Litvanca", "Albanian": "Arnavutça", "Maltese": "Maltaca", "Luxembourgish": "Lüksemburgca",
+  "Afrikaans": "Afrikaanca", "Breton": "Bretonca", "Galician": "Galiçyaca", "Corsican": "Korsikaca", "Frisian": "Frizce",
+  "Azerbaijani": "Azerbaycan Türkçesi", "Turkmen": "Türkmence", "Tatar": "Tatarca", "Yoruba": "Yorubaca", "Igbo": "İgboca",
+  "Hausa": "Hausaca", "Somali": "Somalice", "Oromo": "Oromoca", "Tigrinya": "Tigrinya dili", "Malagasy": "Malgaşça",
+  "Xhosa": "Xhosa dili", "Shona": "Şona dili", "Kinyarwanda": "Ruanda dili", "Luganda": "Luganda dili",
+  "Chichewa": "Çiçeva dili", "Lingala": "Lingala dili", "Fijian": "Fiji dili",
+};
+
+export const trName = (name) => TR[name] || name;

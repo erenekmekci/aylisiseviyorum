@@ -15,13 +15,14 @@ import { buildRoseGeometryBuffers, PART_PETAL } from "./rose/graphics/roseGeomet
 import { createRoseMaterial } from "./rose/graphics/roseShaders";
 import { evaluateTimeline, sampleCameraCurve } from "./rose/graphics/timeline";
 import { updateUI, buildLog } from "./ui.js";
+import { trName } from "./langNamesTr.js";
 
 // ---------------------------------------------------------------- timeline
 // 0 → 20s    bud, stem, bloom, macro and orbit
 // 20 → 29.7  "read": the camera zooms onto real words on the petals, one language at a time
 // 29.7 → 35  pull back to the full rose, quote, hold
 // then (live page only) explore mode: orbit, zoom, search any language
-const SPOT_LANGS = ["Tamil", "Hindi", "Korean", "Arabic", "French"];
+const SPOT_LANGS = ["Turkish", "English", "Spanish", "French", "Korean"];
 const SPOT_START = 20.2;
 const SPOT_DUR = 1.9;
 const SPOT_END = SPOT_START + SPOT_LANGS.length * SPOT_DUR;
@@ -352,7 +353,7 @@ async function init() {
     wn.copy(s.normal).transformDirection(roseGroup.matrixWorld);
     flyTo(wp.clone().addScaledVector(wn, s.frame * 1.05).add(new THREE.Vector3(0, 0.04, 0)), wp.clone());
     ui.results.innerHTML = "";
-    ui.q.value = s.lang.name;
+    ui.q.value = trName(s.lang.name);
     ui.q.blur();
   }
 
@@ -362,13 +363,13 @@ async function init() {
     const q = fold(ui.q.value.trim());
     if (!q) { ui.results.innerHTML = ""; return; }
     const hits = LANGUAGES.map((l, i) => ({ l, i }))
-      .filter(({ l }) => fold(l.name).includes(q) || fold(l.phrase).includes(q))
-      .sort((a, b) => fold(a.l.name).indexOf(q) - fold(b.l.name).indexOf(q))
+      .filter(({ l }) => fold(trName(l.name)).includes(q) || fold(l.name).includes(q) || fold(l.phrase).includes(q))
+      .sort((a, b) => fold(trName(a.l.name)).indexOf(q) - fold(trName(b.l.name)).indexOf(q))
       .slice(0, 7);
     active = Math.min(active, Math.max(0, hits.length - 1));
     ui.results.innerHTML = hits.length
-      ? hits.map(({ l, i }, k) => `<button data-i="${i}" class="${k === active ? "act" : ""}"><span>${l.name}</span><em style="font-family:${l.fontFamily.replace(/"/g, "'")}" dir="${l.rtl ? "rtl" : "ltr"}">${l.phrase}</em></button>`).join("")
-      : `<div class="none">no language found</div>`;
+      ? hits.map(({ l, i }, k) => `<button data-i="${i}" class="${k === active ? "act" : ""}"><span>${trName(l.name)}</span><em style="font-family:${l.fontFamily.replace(/"/g, "'")}" dir="${l.rtl ? "rtl" : "ltr"}">${l.phrase}</em></button>`).join("")
+      : `<div class="none">dil bulunamadı</div>`;
   }
   ui.q.addEventListener("input", () => { active = 0; renderResults(); });
   ui.q.addEventListener("focus", renderResults);
