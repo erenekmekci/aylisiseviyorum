@@ -55,6 +55,13 @@ export function updateUI(t, snap, duration, extra) {
   $("quote").style.opacity = q.toFixed(3);
   $("quote").style.transform = `translateY(${(1 - q) * 10}px)`;
 
+  // love message + song
+  $("love").style.opacity = extra.love.toFixed(3);
+  $("love").style.transform = `translateY(${(1 - extra.love) * 10}px)`;
+  $("music").style.opacity = extra.music.toFixed(3);
+  $("music").style.transform = `translateY(${(1 - extra.music) * 10}px)`;
+  $("music").style.pointerEvents = extra.music > 0.5 ? "auto" : "none";
+
   // language spotlight card
   const spot = $("spot");
   if (extra.spot && extra.spot.alpha > 0.001) {

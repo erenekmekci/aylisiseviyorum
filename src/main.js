@@ -20,14 +20,15 @@ import { trName } from "./langNamesTr.js";
 // ---------------------------------------------------------------- timeline
 // 0 → 20s    bud, stem, bloom, macro and orbit
 // 20 → 29.7  "read": the camera zooms onto real words on the petals, one language at a time
-// 29.7 → 35  pull back to the full rose, quote, hold
+// 29.7 → 36  pull back to the full rose, quote
+// 36 → 42    love message, then the song
 // then (live page only) explore mode: orbit, zoom, search any language
 const SPOT_LANGS = ["Turkish", "English", "Spanish", "French", "Korean"];
 const SPOT_START = 20.2;
 const SPOT_DUR = 1.9;
 const SPOT_END = SPOT_START + SPOT_LANGS.length * SPOT_DUR;
 const ROSE_END = 20.0; // rose animation is fully settled by here
-const DURATION = 35.0;
+const DURATION = 42.0;
 
 const QS = new URLSearchParams(location.search);
 const RENDER_MODE = QS.has("render");
@@ -179,6 +180,7 @@ async function init() {
   const lookAt = new THREE.Vector3();
   const wp = new THREE.Vector3(), wn = new THREE.Vector3();
   let lastT = null;
+  let finaleFade = 0; // love message + song card
 
   const setFov = (fov) => { if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); } };
   const fovAt = (t) => 30 + 12 * smooth(6.0, 9.0, t) - 8 * smooth(SPOT_END, SPOT_END + 2.5, t) + (FULL ? 4 : 0);
@@ -241,7 +243,13 @@ async function init() {
     camera.lookAt(lookAt);
 
     composer.render();
-    updateUI(t, snap, DURATION, { spot: spotInfo, quote: smooth(SPOT_END + 1.0, SPOT_END + 2.4, t) });
+    finaleFade = smooth(SPOT_END + 6.5, SPOT_END + 8.0, t);
+    updateUI(t, snap, DURATION, {
+      spot: spotInfo,
+      quote: smooth(SPOT_END + 1.0, SPOT_END + 2.4, t) * (1 - smooth(SPOT_END + 5.2, SPOT_END + 6.2, t)),
+      love: finaleFade,
+      music: smooth(SPOT_END + 8.8, SPOT_END + 9.8, t),
+    });
   }
 
   window.renderAt = renderAt;
@@ -279,7 +287,6 @@ async function init() {
 
   let mode = "intro"; // intro | explore
   let start = performance.now();
-  let quoteFade = 1;
   const settledSnap = evaluateTimeline(ROSE_END);
   let focus = null;        // spot currently focused in explore mode
   let flying = false;
@@ -300,8 +307,9 @@ async function init() {
     if (mode === "explore") return;
     mode = "explore";
     // settle the scene in its final state, but glide the camera there instead of jumping
-    const p0 = camera.position.clone(), l0 = lookAt.clone();
+    const p0 = camera.position.clone(), l0 = lookAt.clone(), f0 = finaleFade;
     renderAt(DURATION);
+    finaleFade = f0;
     for (const s of spots) s.mesh.visible = false;
     camera.position.copy(p0);
     controls.target.copy(l0);
@@ -320,7 +328,7 @@ async function init() {
     document.body.classList.remove("exploring");
     start = performance.now();
     lastT = null;
-    quoteFade = 1;
+    finaleFade = 0;
   }
 
   function flyTo(pos, target) {
@@ -427,12 +435,15 @@ async function init() {
       } else controls.update();
 
       if (focus) focus.mesh.material.opacity = Math.min(1, focus.mesh.material.opacity + dt * 2.5);
-      quoteFade = Math.max(0, quoteFade - dt * 0.8);
+      // finale stays up while exploring; it steps aside while a language is focused
+      finaleFade = focus ? Math.max(0, finaleFade - dt * 3) : Math.min(1, finaleFade + dt * 1.2);
       setFov(fovAt(DURATION));
       composer.render();
       updateUI(DURATION, settledSnap, DURATION, {
         spot: focus ? { ...focus.lang, alpha: focus.mesh.material.opacity } : null,
-        quote: focus ? 0 : quoteFade,
+        quote: 0,
+        love: finaleFade,
+        music: finaleFade,
       });
     }
     requestAnimationFrame(loop);

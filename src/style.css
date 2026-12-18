@@ -74,6 +74,20 @@ body.render #stage { transform: none !important; }
   color: #fbeef2; opacity: 0; text-shadow: 0 0 22px rgba(255, 79, 134, 0.35);
 }
 
+.finale {
+  position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%);
+  width: min(380px, calc(100% - 52px)); display: flex; flex-direction: column; align-items: center; gap: 16px;
+  pointer-events: none; z-index: 4;
+}
+.love {
+  font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 500; font-size: 34px; line-height: 1.2;
+  text-align: center; color: #fff2f6; opacity: 0; text-shadow: 0 0 26px rgba(255, 79, 134, 0.6);
+}
+.love span { color: var(--rose); font-style: normal; }
+.music { width: 100%; opacity: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); }
+.music iframe { display: block; border: 0; border-radius: 12px; }
+body.render .music { display: none; }
+
 .track { position: absolute; left: 30px; right: 90px; bottom: 22px; height: 2px; background: rgba(255,255,255,0.08); border-radius: 2px; }
 .track .fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--mint), var(--rose)); border-radius: 2px; }
 .timer { position: absolute; right: 30px; bottom: 15px; font-size: 10.5px; color: var(--dim); }
