@@ -75,8 +75,8 @@ body.render #stage { transform: none !important; }
 }
 
 .finale {
-  position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%);
-  width: min(380px, calc(100% - 52px)); display: flex; flex-direction: column; align-items: center; gap: 16px;
+  position: absolute; left: 0; right: 0; bottom: 96px; margin: 0 auto;
+  width: min(420px, calc(100% - 32px)); display: flex; flex-direction: column; align-items: center; gap: 16px;
   pointer-events: none; z-index: 4;
 }
 .love {
@@ -85,7 +85,11 @@ body.render #stage { transform: none !important; }
 }
 .love span { color: var(--rose); font-style: normal; }
 .music { width: 100%; opacity: 0; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); }
-.music iframe { display: block; border: 0; border-radius: 12px; }
+.music iframe { display: block; width: 100%; height: 152px; border: 0; border-radius: 12px; }
+@media (max-width: 760px) {
+  .finale { bottom: 118px; gap: 12px; }
+  .love { font-size: 29px; }
+}
 body.render .music { display: none; }
 
 .track { position: absolute; left: 30px; right: 90px; bottom: 22px; height: 2px; background: rgba(255,255,255,0.08); border-radius: 2px; }
